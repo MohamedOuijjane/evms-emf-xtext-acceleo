@@ -3,3 +3,5 @@
 **/target/
 *.class
 *.log
+com.fsa.emfocl.mmfamille/
+eclipse.emf.addressbook/
