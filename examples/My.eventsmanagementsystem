@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eventsManagementSystem:Event xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:eventsManagementSystem="http://www.example.org/eventsManagementSystem" id="1" title="tittle 1" desc="desc 1" startDate="2026-11-14T00:00:00.000+0100" endDate="2027-11-14T00:00:00.000+0100">
+  <inscriptions id="1" date="2026-11-14T00:00:00.000+0100" status="1">
+    <participant id="1" fName="fname 1" lName="lname 1" email="participant 1"/>
+  </inscriptions>
+  <inscriptions id="2" date="2026-11-15T00:00:00.000+0100" status="1">
+    <participant id="2" fName="fname 2" lName="lname 2" email="participant 2"/>
+  </inscriptions>
+  <place id="1" name="casa" address="hay rahma" capacity="100"/>
+  <teacher id="1" fName="fname 1" lName="lname 1" email="reacher@gmail.com"/>
+</eventsManagementSystem:Event>

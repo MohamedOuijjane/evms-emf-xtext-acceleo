@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+
+<!--
+-->
+
+<plugin>
+
+   <extension point="org.eclipse.ui.newWizards">
+      <!-- @generated eventsManagementSystem -->
+      <category
+            id="org.eclipse.emf.ecore.Wizard.category.ID"
+            name="%_UI_Wizard_category"/>
+      <wizard
+            id="eclipse.emf.eventsManagementSystem.presentation.EventsManagementSystemModelWizardID"
+            name="%_UI_EventsManagementSystemModelWizard_label"
+            class="eclipse.emf.eventsManagementSystem.presentation.EventsManagementSystemModelWizard"
+            category="org.eclipse.emf.ecore.Wizard.category.ID"
+            icon="icons/full/obj16/EventsManagementSystemModelFile.gif">
+         <description>%_UI_EventsManagementSystemModelWizard_description</description>
+         <selection class="org.eclipse.core.resources.IResource"/>
+      </wizard>
+   </extension>
+
+   <extension point="org.eclipse.ui.editors">
+      <!-- @generated eventsManagementSystem -->
+      <editor
+            id="eclipse.emf.eventsManagementSystem.presentation.EventsManagementSystemEditorID"
+            name="%_UI_EventsManagementSystemEditor_label"
+            icon="icons/full/obj16/EventsManagementSystemModelFile.gif"
+            extensions="eventsmanagementsystem"
+            class="eclipse.emf.eventsManagementSystem.presentation.EventsManagementSystemEditor"
+            contributorClass="eclipse.emf.eventsManagementSystem.presentation.EventsManagementSystemActionBarContributor">
+      </editor>
+   </extension>
+
+</plugin>

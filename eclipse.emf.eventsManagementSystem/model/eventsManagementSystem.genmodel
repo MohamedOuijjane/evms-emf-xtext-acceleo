@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/eclipse.emf.eventsManagementSystem/src-gen" creationIcons="false"
+    editDirectory="/eclipse.emf.eventsManagementSystem.edit/src-gen" editorDirectory="/eclipse.emf.eventsManagementSystem.editor/src-gen"
+    modelPluginID="eclipse.emf.eventsManagementSystem" modelName="eventsManagementSystem"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" codeFormatting="true"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="17.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>eventsManagementSystem.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="EventsManagementSystem" basePackage="eclipse.emf" disposableProviderFactory="true"
+      ecorePackage="eventsManagementSystem.ecore#/">
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Person">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Person/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Person/fName"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Person/lName"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Person/email"/>
+    </genClasses>
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Inscription">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Inscription/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Inscription/date"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Inscription/status"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eventsManagementSystem.ecore#//Inscription/participant"/>
+    </genClasses>
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Participant"/>
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Teacher"/>
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Event">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Event/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Event/title"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Event/desc"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Event/startDate"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Event/endDate"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eventsManagementSystem.ecore#//Event/inscriptions"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eventsManagementSystem.ecore#//Event/place"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference eventsManagementSystem.ecore#//Event/teacher"/>
+    </genClasses>
+    <genClasses ecoreClass="eventsManagementSystem.ecore#//Place">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Place/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Place/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Place/address"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute eventsManagementSystem.ecore#//Place/capacity"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
