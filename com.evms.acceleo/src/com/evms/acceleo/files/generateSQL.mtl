@@ -1,0 +1,41 @@
+[comment encoding = UTF-8 /]
+[module generateSQL('http://www.eclipse.org/emf/2002/Ecore')]
+
+[query public tables(p : EPackage) : OrderedSet(EClass) =
+  p.eClassifiers->filter(EClass)->reject(c : EClass | c.abstract) /]
+
+[query public tableName(c : EClass) : String = c.name.toLower() /]
+
+[query public columnName(a : EAttribute) : String =
+  if a.name = 'desc' then 'description' else a.name.toLower() endif /]
+
+[query public sqlType(a : EAttribute) : String =
+  if a.eType.name = 'EInt' then 'INTEGER'
+  else if a.eType.name = 'EDate' then 'DATE'
+  else if a.eType.name = 'EBoolean' then 'BOOLEAN'
+  else 'VARCHAR(255)' endif endif endif /]
+
+[template public generateSQL(pkg : EPackage)]
+[comment @main /]
+[file ('schema.sql', false, 'UTF-8')]
+[for (c : EClass | pkg.tables())]
+CREATE TABLE [c.tableName()/] (
+[for (a : EAttribute | c.eAllAttributes)]
+    [a.columnName()/] [a.sqlType()/],
+[/for]
+    PRIMARY KEY (id)
+);
+
+[/for]
+[for (c : EClass | pkg.tables())]
+[for (r : EReference | c.eAllReferences->select(x : EReference | not x.many))]
+ALTER TABLE [c.tableName()/] ADD COLUMN [r.name.toLower()/]_id INTEGER;
+ALTER TABLE [c.tableName()/] ADD FOREIGN KEY ([r.name.toLower()/]_id) REFERENCES [r.eReferenceType.tableName()/](id);
+[/for]
+[for (r : EReference | c.eAllReferences->select(x : EReference | x.many and x.containment))]
+ALTER TABLE [r.eReferenceType.tableName()/] ADD COLUMN [c.tableName()/]_id INTEGER;
+ALTER TABLE [r.eReferenceType.tableName()/] ADD FOREIGN KEY ([c.tableName()/]_id) REFERENCES [c.tableName()/](id);
+[/for]
+[/for]
+[/file]
+[/template]
