@@ -180,17 +180,6 @@ L'application propose un tableau de bord et la gestion (ajout, modification, sup
 
 ---
 
-## Captures d'écran
-
-> Ajouter les captures dans `docs/screenshots/`.
-
-| Diagramme du métamodèle | Application Swing |
-|---|---|
-| ![Métamodèle](docs/screenshots/metamodel.png) | ![Swing](docs/screenshots/swing.png) |
-
-| DSL Xtext | Éditeur arborescent |
-|---|---|
-| ![DSL](docs/screenshots/dsl.png) | ![Éditeur](docs/screenshots/tree-editor.png) |
 
 ---
 
